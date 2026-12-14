@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WatchList Admin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Admin</h1>
+  <input id="q" placeholder="Filter list...">
+  <button class="pri" id="add">+ Add</button>
+  <button id="fix" title="Check every poster URL and replace broken ones from TMDB">Fix broken posters</button>
+  <button id="enrich" title="Fill missing runtime / rating / score / trailer / overview">Fill missing info</button>
+  <a href="./" style="color:var(--acc)">viewer →</a>
+</header>
+<div id="list"></div>
+
+<dialog id="dlg"><form method="dialog" id="form">
+  <h3 id="dtitle">Add</h3>
+  <div class="grid2">
+    <div><label>Search TMDB</label><input id="s_q" placeholder="title..."></div>
+    <div><label>&nbsp;</label><select id="s_kind" style="width:auto"><option value="movie">Movie</option><option value="tv">Series / Anime</option></select>
+      <button type="button" id="s_go">Search</button></div>
+  </div>
+  <div class="results" id="results"></div>
+  <div class="grid2" id="fields"></div>
+  <label>Type</label><select id="f_type"><option value="movie">Movie</option><option value="tv">Series / Anime</option></select>
+  <label>Status</label><select id="f_condition"><option value="">—</option><option>Watching</option><option>Awaiting</option><option>Stopped</option><option>Finished</option></select>
+  <label>Overview</label><textarea id="f_overview" rows="3"></textarea>
+  <p><button class="pri" value="ok">Save</button> <button type="button" id="cancel">Cancel</button></p>
+</form></dialog>
+<div id="toast"></div>
+<script src="admin.js"></script>
+</body>
+</html>

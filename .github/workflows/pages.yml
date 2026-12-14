@@ -1,9 +1,11 @@
-name: Deploy static content to Pages
+name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: ["main"]
+    branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1"   # weekly rebuild: re-checks posters
 
 permissions:
   contents: read
@@ -11,35 +13,37 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages
   cancel-in-progress: true
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build site
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: |
+          mkdir dist
+          cp index.html style.css app.js data.json dist/
+          [ -d assets ] && cp -r assets dist/ || true
+          # optional: repair broken posters in the published copy
+          if [ -n "$TMDB_API_KEY" ]; then python manage.py fix --data dist/data.json; fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
   deploy:
+    needs: build
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4  # Updated
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v2
-
-      - name: Build the project (if needed)
-        run: |
-          echo "No build step required"
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4  # Updated to v4
-        with:
-          name: github-pages
-          path: './eel/src/'
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v1
-        uses: actions/deploy-pages@v1
-        
->>>>>>> dd33726a14f48ef1eeafdbbde0ce40940b46e78c
+      - id: deployment
+        uses: actions/deploy-pages@v4
