@@ -57,30 +57,63 @@ def search(kind, q, year=""):
     return out
 
 
+def img(p, size):
+    return f"https://image.tmdb.org/t/p/{size}{p}" if p else ""
+
+
 def details(kind, tid):
+    extra = "videos,credits,images,external_ids," + ("release_dates" if kind == "movie" else "content_ratings")
+    d = tmdb(f"/{kind}/{tid}", append_to_response=extra, include_image_language="en,null")
+    crew, coll = [], None
     if kind == "movie":
-        d = tmdb(f"/movie/{tid}", append_to_response="videos,release_dates")
         cert = ""
         for r in d.get("release_dates", {}).get("results", []):
             if r["iso_3166_1"] == "US":
                 cert = next((x["certification"] for x in r["release_dates"] if x.get("certification")), "")
         name, date, rt = d.get("title"), d.get("release_date", ""), d.get("runtime")
         country = (d.get("production_countries") or [{}])[0].get("iso_3166_1", "")
+        c = d.get("belongs_to_collection")
+        coll = {"id": c["id"], "name": c["name"]} if c else None
+        seen = set()
+        for p in d.get("credits", {}).get("crew", []):
+            if p["job"] in ("Director", "Screenplay", "Writer", "Novel") and (p["name"], p["job"]) not in seen:
+                seen.add((p["name"], p["job"]))
+                crew.append({"name": p["name"], "job": p["job"]})
+        crew = crew[:8]
+        imdb = d.get("imdb_id") or ""
     else:
-        d = tmdb(f"/tv/{tid}", append_to_response="videos,content_ratings")
         cert = next((r["rating"] for r in d.get("content_ratings", {}).get("results", [])
                      if r["iso_3166_1"] == "US"), "")
         name, date = d.get("name"), d.get("first_air_date", "")
         rt = (d.get("episode_run_time") or [None])[0]
         country = (d.get("origin_country") or [""])[0]
+        crew = [{"name": p["name"], "job": "Creator"} for p in d.get("created_by", [])]
+        imdb = d.get("external_ids", {}).get("imdb_id") or ""
     vids = [v for v in d.get("videos", {}).get("results", []) if v["site"] == "YouTube"]
     vids.sort(key=lambda v: (v["type"] != "Trailer", not v.get("official")))
+    genres = [g["name"] for g in d.get("genres", [])]
+    if "Animation" in genres and d.get("original_language") == "ja":
+        genres.append("Anime")
+    im = d.get("images", {})
+    logos = im.get("logos", [])
+    logo = next((l for l in logos if l.get("iso_639_1") == "en"), logos[0] if logos else None)
+    poster = img(d.get("poster_path"), "w500")
+    titled = next((b["file_path"] for b in im.get("backdrops", []) if b.get("iso_639_1") == "en"), None)
     return {
-        "tmdb_id": d["id"], "name": name, "year": date[:4], "country": country,
+        "tmdb_id": d["id"], "imdb_id": imdb, "name": name, "year": date[:4], "country": country,
         "type": "movie" if kind == "movie" else "tv", "runtime": fmt_runtime(rt),
         "rating": cert, "score": round(d.get("vote_average") or 0, 1) or "",
         "overview": d.get("overview", ""), "trailer": vids[0]["key"] if vids else "",
-        "poster_url": IMG + d["poster_path"] if d.get("poster_path") else ""}
+        "poster_url": poster, "genres": genres, "collection": coll, "crew": crew,
+        "cast": [{"name": p["name"], "role": p.get("character", ""), "photo": img(p.get("profile_path"), "w185")}
+                 for p in d.get("credits", {}).get("cast", [])[:15]],
+        "images": {
+            "logo": img(logo["file_path"], "w500") if logo else "",
+            "thumb": img(titled or d.get("backdrop_path"), "w1280"),
+            "primary": img(d.get("poster_path"), "w780"),
+            "banner": img(d.get("backdrop_path"), "w1280"),
+            "posters": [img(p["file_path"], "w500") for p in im.get("posters", [])[:6]],
+            "backdrops": [img(b["file_path"], "w1280") for b in im.get("backdrops", [])[:10]]}}
 
 
 def match(i):
@@ -130,18 +163,22 @@ def fix_posters(data):
 def enrich(data):
     n = 0
     for i in items_of(data):
-        if all(i.get(k) for k in ("runtime", "rating", "score", "trailer", "overview")):
+        if all(i.get(k) for k in ("runtime", "rating", "score", "trailer", "overview", "genres", "cast")) \
+                and (i.get("images") or {}).get("banner"):
             continue
         try:
             tid = i.get("tmdb_id") or (match(i) or {}).get("id")
             if not tid:
+                print("  not found on TMDB:", i["name"])
                 continue
             d = details(kind_of(i), tid)
         except Exception as e:
             print("  !", i["name"], e); continue
-        for k in ("tmdb_id", "year", "country", "runtime", "rating", "score", "overview", "trailer", "poster_url"):
+        for k in ("tmdb_id", "imdb_id", "year", "country", "runtime", "rating", "score", "overview", "trailer", "poster_url", "genres", "cast", "crew", "images", "collection"):
             if not i.get(k) and d.get(k):
                 i[k] = d[k]
+        old = i.get("images") or {}
+        i["images"] = {k: old.get(k) or v for k, v in d["images"].items()}
         n += 1
         print("  enriched:", i["name"])
     return n

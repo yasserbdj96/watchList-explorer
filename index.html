@@ -10,15 +10,18 @@
 <body>
 <header>
   <h1>WatchList Explorer</h1>
-  <input id="q" placeholder="Search: 'One Piece', 'The Great Wall 2016', 'KR', 'stopped'...">
+  <input id="q" placeholder="Search title, genre, actor, director, or score (8.5)">
   <span class="chips" id="kinds">
     <button data-k="all" class="on">All</button><button data-k="movie">Movies</button><button data-k="tv">Series</button>
   </span>
+  <select id="genre"></select>
   <select id="cond"><option value="all">Any status</option><option>Watching</option><option>Awaiting</option><option>Stopped</option><option>Finished</option></select>
+  <select id="sort"><option value="">Sort: list order</option><option value="score">Score</option><option value="year">Year</option><option value="name">Title</option></select>
   <span id="count" class="mut"></span>
 </header>
 <div id="grid"></div>
 <div class="modal" id="modal"><div class="box" id="box"></div></div>
+<div class="modal" id="lb"><img id="lbimg" alt=""></div>
 <script src="app.js"></script>
 </body>
 </html>

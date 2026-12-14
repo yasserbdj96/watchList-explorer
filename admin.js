@@ -2,10 +2,10 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const kindOf = i => /movie/i.test(i.type || "") ? "movie" : "tv";
 const FIELDS = [["name","Title"],["year","Year"],["country","Country (US, KR...)"],["runtime","Runtime (1h 56m)"],
-  ["rating","Rating (PG-13)"],["score","Score (6.9)"],["ep","Episode (s01e04)"],["trailer","Trailer (YouTube URL or ID)"],["poster_url","Poster URL"]];
+  ["rating","Rating (PG-13)"],["score","Score (6.9)"],["genres","Genres (comma separated)"],["ep","Episode (s01e04)"],["trailer","Trailer (YouTube URL or ID)"],["poster_url","Poster URL"]];
 $("#fields").innerHTML = FIELDS.map(([k, l]) => `<div><label>${l}</label><input id="f_${k}"></div>`).join("");
 
-let data = [], editing = -1, tmdbId = "", timer;
+let data = [], editing = -1, tmdbId = "", timer, pending = {};
 
 async function api(path, body) {
   const r = await fetch(path, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {});
@@ -53,10 +53,12 @@ $("#list").addEventListener("click", async e => {
 $("#q").oninput = render;
 
 function fill(d, keepUser) {
-  FIELDS.forEach(([k]) => { if (!(keepUser && ["ep"].includes(k))) $("#f_" + k).value = d[k] ?? ""; });
+  FIELDS.forEach(([k]) => { if (!(keepUser && k === "ep")) $("#f_" + k).value = Array.isArray(d[k]) ? d[k].join(", ") : (d[k] ?? ""); });
   $("#f_overview").value = d.overview ?? "";
   if (d.type) $("#f_type").value = kindOf(d);
   tmdbId = d.tmdb_id || tmdbId;
+  pending = {};
+  ["cast", "crew", "images", "collection", "imdb_id"].forEach(k => { if (d[k]) pending[k] = d[k]; });
 }
 function openDlg(n) {
   editing = n; tmdbId = ""; $("#results").innerHTML = ""; $("#s_q").value = "";
@@ -84,6 +86,9 @@ $("#results").onclick = async e => {
 $("#form").onsubmit = async () => {
   const item = editing >= 0 ? data[editing] : {};
   FIELDS.forEach(([k]) => item[k] = $("#f_" + k).value.trim());
+  item.genres = $("#f_genres").value.split(",").map(x => x.trim()).filter(Boolean);
+  item.score = parseFloat(item.score) || "";
+  Object.assign(item, pending);
   const m = item.trailer.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/); if (m) item.trailer = m[1];
   item.overview = $("#f_overview").value.trim(); item.condition = $("#f_condition").value;
   if (editing < 0 || !item.type || kindOf(item) !== $("#f_type").value) item.type = $("#f_type").value;
