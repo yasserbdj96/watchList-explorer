@@ -574,11 +574,19 @@
             "trailer": "odPUipiGYek"
         },
         {
-            "name": "angel worriors",
+            "name": "Angel Warriors",
             "year": "2013",
-            "country": "",
+            "country": "CN",
             "type": "Movie",
-            "poster_url": "https://m.media-amazon.com/images/M/MV5BMTk1ZmFlMmItZjU2NC00MDBlLWExZTAtY2QzNmVkZDBjYTExXkEyXkFqcGdeQXVyNzI1NzMxNzM@._V1_.jpg"
+            "poster_url": "https://image.tmdb.org/t/p/w500/6opxw0SJMDp6FNmwRSwz9ooChW0.jpg",
+            "runtime": "1h 36m",
+            "rating": "",
+            "score": "4.8",
+            "ep": "",
+            "trailer": "",
+            "overview": "Five girls from the city go on a rural getaway surrounded by lush jungles and beautiful beaches. But there's trouble in paradise when an excursion into the forest leads the five girls into a dangerous encounter with local criminals, who are endangering the surrounding ancient cultural relics. However, these aren't docile city girls who cower to danger; these vicious vixens decide to take action.",
+            "condition": "",
+            "tmdb_id": 241384
         },
         {
             "name": "dumb and dumber 2",
@@ -4210,13 +4218,6 @@
             "score": 6,
             "overview": "It's Senior year at East Great Falls. Annie, Kayla, Michelle, and Stephanie decide to harness their girl power and band together to get what they want their last year of high school.",
             "trailer": "fGjfQjIKWkw"
-        },
-        {
-            "name": "abricated City",
-            "year": "2017",
-            "country": "",
-            "type": "Movie",
-            "poster_url": "https://m.media-amazon.com/images/M/MV5BOTFhZjdlZTMtNDBjMC00MDdlLThkNmItMTM2ZjM3NDNjNGM5XkEyXkFqcGdeQXVyMTA4NjE0NjEy._V1_FMjpg_UX1000_.jpg"
         },
         {
             "name": "Don t Hang Up",
@@ -13055,13 +13056,19 @@
             "trailer": "dzfZo1nsgjw"
         },
         {
-            "name": "TGOHS",
-            "year": "",
+            "name": "The God of High School",
+            "year": "2020",
             "country": "JP",
             "type": "tv",
             "ep": "s01e11",
             "condition": "Stopped",
-            "poster_url": "https://m.media-amazon.com/images/M/MV5BYjljYmYzNjMtZWY5YS00OGZjLTk4MTYtNDZmYzkxYjgyMDMzXkEyXkFqcGdeQXVyODM2NjQzOTA@._V1_.jpg"
+            "poster_url": "https://image.tmdb.org/t/p/w500/lfa79lR34s6eyNkKjqC76uQEihh.jpg",
+            "runtime": "24m",
+            "rating": "TV-14",
+            "score": "8.1",
+            "trailer": "M0eQwwi6SoU",
+            "overview": "Jin Mori has proclaimed himself the strongest high schooler. His life changes when he's invited to participate in \"God of High School,\" a tournament to determine the strongest high schooler of all. He's told that if he wins, any wish he makes will be granted... All the participants are powerful contenders who fight their hardest for their own wishes. What awaits them at the end of the tournament? A chaotic battle between unbelievably strong high school students is about to begin!",
+            "tmdb_id": 99778
         },
         {
             "name": "Hide and Seek",
@@ -13394,7 +13401,7 @@
             "country": "JP",
             "type": "tv",
             "ep": "s04e12",
-            "condition": "Awaiting",
+            "condition": "Finished",
             "poster_url": "https://image.tmdb.org/t/p/w500/64DIVpWiGlvvJczMnyu8jojSYKm.jpg",
             "tmdb_id": 86031,
             "runtime": "24m",
@@ -13613,7 +13620,7 @@
             "year": "2019",
             "country": "KR",
             "type": "tv",
-            "ep": "s2e11",
+            "ep": "s2e6",
             "condition": "Awaiting",
             "poster_url": "https://m.media-amazon.com/images/M/MV5BNTBlZmE4YzItNTY5Mi00NmIxLTlhZTAtOWIxNjFlNTMzNmI1XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_FMjpg_UX1000_.jpg",
             "tmdb_id": 70593,
@@ -13638,20 +13645,26 @@
             "trailer": "Uafg97czxeQ"
         },
         {
-            "name": "nande koko ni sensei ga",
+            "name": "Why the Hell Are You Here, Teacher!",
             "year": "2019",
             "country": "JP",
             "type": "tv",
             "ep": "e12",
             "condition": "Awaiting",
-            "poster_url": "https://m.media-amazon.com/images/M/MV5BYmJjYjJhOWMtYmU4OS00YjcwLWI1ODctMGQ4MWNiOTE0NGZhXkEyXkFqcGdeQXVyMzgxODM4NjM@._V1_FMjpg_UX1000_.jpg"
+            "poster_url": "https://image.tmdb.org/t/p/w500/m65h32JQFz9JSqx8ubOAeUb43zS.jpg",
+            "runtime": "",
+            "rating": "",
+            "score": "6",
+            "trailer": "",
+            "overview": "High school student Ichiro Sato keeps finding himself in embarrassingly erotic predicaments with Kana Kojima, a young teacher who has a reputation of being a demon to her students. Later volumes introduce more male students paired with female teachers in similar circumstances.",
+            "tmdb_id": 327054
         },
         {
             "name": "One Piece",
             "year": "1999",
             "country": "JP",
             "type": "tv",
-            "ep": "1145",
+            "ep": "1160",
             "condition": "Watching",
             "poster_url": "https://image.tmdb.org/t/p/w500/cMD9Ygz11zjJzAovURpO75Qg7rT.jpg",
             "tmdb_id": 37854,
@@ -14027,7 +14040,7 @@
             "year": "2022",
             "country": "US",
             "type": "tv",
-            "ep": "s01e08",
+            "ep": "s03e08",
             "condition": "Awaiting",
             "poster_url": "https://image.tmdb.org/t/p/w500/mYLOqiStMxDK3fYZFirgrMt8z5d.jpg",
             "tmdb_id": 84773,
@@ -14182,13 +14195,19 @@
             "trailer": "FNV_evY3yGI"
         },
         {
-            "name": "One Piece Netflix",
+            "name": "ONE PIECE",
             "year": "2023",
-            "country": "",
+            "country": "US",
             "type": "tv",
             "ep": "s01e08",
             "condition": "Awaiting",
-            "poster_url": "https://m.media-amazon.com/images/M/MV5BYzczMzllN2UtNDJmOS00MmE5LWE2MWYtNGEwODcwMDc2M2YyXkEyXkFqcGdeQXVyMDM2NDM2MQ@@._V1_FMjpg_UX1000_.jpg"
+            "poster_url": "https://image.tmdb.org/t/p/w500/blWCPEqDGLBuLB9u89CxP9ORQP4.jpg",
+            "runtime": "",
+            "rating": "TV-14",
+            "score": "8.1",
+            "trailer": "l6kp780S-os",
+            "overview": "With his straw hat and ragtag crew, young pirate Monkey D. Luffy goes on an epic voyage for treasure.",
+            "tmdb_id": 111110
         },
         {
             "name": "Solo Leveling",
