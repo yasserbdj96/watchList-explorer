@@ -73,39 +73,52 @@ function open(i) {
   const crew = {};
   (i.crew || []).forEach(p => (crew[p.job] = crew[p.job] || []).push(p.name));
   sim = similar(i);
+  const facts = [i.year, i.rating ? `<span class="cert">${esc(i.rating)}</span>` : "", esc(i.runtime), esc(i.country), isMovie(i) ? "Movie" : "TV Series"].filter(Boolean);
+  const link = n => `<a data-q="${esc(n)}">${esc(n)}</a>`;
   $("#box").innerHTML = `
-    ${hero ? `<div class="hero" style="background-image:url('${esc(hero)}')">
-      ${im.logo ? `<img class="logo" src="${esc(im.logo)}" alt="" onerror="this.remove()">` : ""}
-    </div>` : ""}
-    <div class="main${hero ? "" : " nohero"}">
-      <img src="${esc(primary)}" alt="" onerror="this.onerror=null;this.src=NOPOSTER">
-      <div class="info">
+    <div class="head">
+      <button class="x" data-close aria-label="Close">✕</button>
+      <div class="ttl">
         <h2>${esc(i.name)}</h2>
-        <p class="mut">${esc(meta(i).join("  ·  "))}${i.country ? "  ·  " + esc(i.country) : ""}
-          ${i.imdb_id ? ` · <a href="https://www.imdb.com/title/${esc(i.imdb_id)}" target="_blank" rel="noopener">IMDb</a>` : ""}</p>
-        <p>${genresOf(i).map(g => `<span class="tag" data-g="${esc(g)}">${esc(g)}</span>`).join("")}</p>
-        ${i.condition ? `<p><span class="badge static ${esc(i.condition)}">${esc(i.condition)}</span> ${i.ep ? "Episode: <b>" + esc(i.ep) + "</b>" : ""}</p>` : ""}
-        <p>${esc(i.overview)}</p>
-        ${Object.entries(crew).map(([j, n]) => `<p class="mut">${esc(j)}: ${n.map(x => `<a data-q="${esc(x)}">${esc(x)}</a>`).join(", ")}</p>`).join("")}
-        <div class="trailer" id="trailer">${i.trailer ? `<button class="pri" id="play">▶ Trailer</button>` : ""}</div>
+        <ul class="facts">${facts.map(f => `<li>${f}</li>`).join("")}</ul>
       </div>
+      ${score(i) ? `<div class="rate"><small>IMDb RATING</small><div><span class="star">★</span><b>${score(i)}</b><span>/10</span></div></div>` : ""}
     </div>
-    ${(i.cast || []).length ? `<section><h3>Cast</h3><div class="people">${i.cast.map(p => `
+    <div class="media${hero ? "" : " solo"}">
+      <img class="poster" src="${esc(primary)}" alt="" onerror="this.onerror=null;this.src=NOPOSTER">
+      ${hero ? `<div class="stage" id="trailer" style="background-image:url('${esc(hero)}')">
+        ${im.logo ? `<img class="logo" src="${esc(im.logo)}" alt="" onerror="this.remove()">` : ""}
+        ${i.trailer ? `<button class="play" id="play"><i>▶</i><span>Play trailer</span></button>` : ""}
+      </div>` : ""}
+    </div>
+    <div class="body">
+      <div class="tags">${genresOf(i).map(g => `<span class="tag" data-g="${esc(g)}">${esc(g)}</span>`).join("")}</div>
+      ${i.overview ? `<p class="plot">${esc(i.overview)}</p>` : ""}
+      <div class="credits">
+        ${Object.entries(crew).map(([j, n]) => `<div class="cr"><b>${esc(j)}${n.length > 1 && !/s$/.test(j) ? "s" : ""}</b><span>${n.map(link).join("")}</span></div>`).join("")}
+        ${(i.cast || []).length ? `<div class="cr"><b>Stars</b><span>${i.cast.slice(0, 3).map(p => link(p.name)).join("")}</span></div>` : ""}
+        ${i.condition ? `<div class="cr"><b>Status</b><span><em class="badge static ${esc(i.condition)}">${esc(i.condition)}</em>${i.ep ? `<em class="ep">Episode ${esc(i.ep)}</em>` : ""}</span></div>` : ""}
+      </div>
+      ${i.imdb_id ? `<a class="imdb" href="https://www.imdb.com/title/${esc(i.imdb_id)}" target="_blank" rel="noopener">IMDb</a>` : ""}
+    </div>
+    ${(i.cast || []).length ? `<section><h3>Top cast</h3><div class="people">${i.cast.map(p => `
       <div class="p" data-q="${esc(p.name)}"><img src="${esc(p.photo)}" alt="" onerror="this.style.visibility='hidden'"><b>${esc(p.name)}</b><small>${esc(p.role)}</small></div>`).join("")}</div></section>` : ""}
     ${gallery ? `<section>${gallery}</section>` : ""}
-    ${sim.length ? `<section><h3>More Like This</h3><div class="similar">${sim.map((o, n) => `
+    ${sim.length ? `<section><h3>More like this</h3><div class="similar">${sim.map((o, n) => `
       <div class="mini" data-s="${n}"><img loading="lazy" src="${esc(o.poster_url)}" alt="" onerror="this.onerror=null;this.src=NOPOSTER">
-        <span title="${esc(o.name)}">${esc(o.name)}</span><small>${esc(o.year)}</small></div>`).join("")}</div></section>` : ""}`;
+        <span title="${esc(o.name)}">${esc(o.name)}</span><small>${score(o) ? "★ " + score(o) + " · " : ""}${esc(o.year)}</small></div>`).join("")}</div></section>` : ""}`;
   const play = $("#play");
-  if (play) play.onclick = () => $("#trailer").innerHTML =
-    `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(i.trailer)}?autoplay=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+  if (play) play.onclick = () => { const t = $("#trailer"); t.classList.add("playing"); t.style.backgroundImage = "none"; t.innerHTML =
+    `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(i.trailer)}?autoplay=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`; };
   $("#modal").classList.add("open");
+  document.body.classList.add("lock");
   $("#box").scrollTop = 0;
 }
-const close = () => { $("#modal").classList.remove("open"); $("#box").innerHTML = ""; };
+const close = () => { $("#modal").classList.remove("open"); document.body.classList.remove("lock"); $("#box").innerHTML = ""; };
 
 $("#grid").onclick = e => { const c = e.target.closest(".card"); if (c) open(shown[c.dataset.n]); };
 $("#box").onclick = e => {
+  if (e.target.closest("[data-close]")) return close();
   const q = e.target.closest("[data-q]"), g = e.target.closest("[data-g]"), s = e.target.closest("[data-s]");
   if (e.target.classList.contains("zoom")) { $("#lbimg").src = e.target.src; $("#lb").classList.add("open"); }
   else if (q) { $("#q").value = q.dataset.q; $("#genre").value = ""; close(); render(); }
