@@ -1,6 +1,283 @@
 {
     "movies": [
         {
+            "name": "The Wrecking Crew",
+            "year": "2026",
+            "country": "US",
+            "runtime": "2h 5m",
+            "rating": "R",
+            "score": 7.1,
+            "genres": [
+                "Action",
+                "Comedy",
+                "Crime",
+                "Mystery"
+            ],
+            "ep": "",
+            "trailer": "v8R0xDczERo",
+            "poster_url": "https://image.tmdb.org/t/p/w500/gbVwHl4YPSq6BcC92TQpe7qUTh6.jpg",
+            "cast": [
+                {
+                    "name": "Dave Bautista",
+                    "role": "James Hale",
+                    "photo": "https://image.tmdb.org/t/p/w185/snk6JiXOOoRjPtHU5VMoy6qbd32.jpg"
+                },
+                {
+                    "name": "Jason Momoa",
+                    "role": "Jonny Hale",
+                    "photo": "https://image.tmdb.org/t/p/w185/rsdpJXHtKDq4oAlWQyF01N4neBV.jpg"
+                },
+                {
+                    "name": "Temuera Morrison",
+                    "role": "Governor Peter Mahoe",
+                    "photo": "https://image.tmdb.org/t/p/w185/qGGYYjLMfuWmywgVixsu88PIbJn.jpg"
+                },
+                {
+                    "name": "Morena Baccarin",
+                    "role": "Valentina",
+                    "photo": "https://image.tmdb.org/t/p/w185/4gyHyg6FJ1oFczOm5pmMkdEEo2J.jpg"
+                },
+                {
+                    "name": "Roimata Fox",
+                    "role": "Leila Hale",
+                    "photo": "https://image.tmdb.org/t/p/w185/iTNBvtrI8R5UofzJZjsVnyEGz9D.jpg"
+                },
+                {
+                    "name": "Frankie Adams",
+                    "role": "Haunani Palakiko",
+                    "photo": "https://image.tmdb.org/t/p/w185/aAUHUSf0lh3OBRoaiCRL9ep8lfL.jpg"
+                },
+                {
+                    "name": "Claes Bang",
+                    "role": "Marcus Robichaux",
+                    "photo": "https://image.tmdb.org/t/p/w185/w6kux5RIVfaGwHTb3yiDbaNHBPh.jpg"
+                },
+                {
+                    "name": "Jacob Batalon",
+                    "role": "Pika",
+                    "photo": "https://image.tmdb.org/t/p/w185/53YhaL4xw4Sb1ssoHkeSSBaO29c.jpg"
+                },
+                {
+                    "name": "Maia Kealoha",
+                    "role": "Lani",
+                    "photo": "https://image.tmdb.org/t/p/w185/jqsKbBF28V2Oq5tKPR5USkNufwC.jpg"
+                },
+                {
+                    "name": "Stephen Root",
+                    "role": "Detective Rennert",
+                    "photo": "https://image.tmdb.org/t/p/w185/2Zwi6AydqQQ9InVdhjYcfJXNzkp.jpg"
+                },
+                {
+                    "name": "Josua Tuivaralagi",
+                    "role": "Kai",
+                    "photo": "https://image.tmdb.org/t/p/w185/dX1XlzGyq3j2lcw42LdIYnqzGBM.jpg"
+                },
+                {
+                    "name": "MIYAVI",
+                    "role": "Nakamura",
+                    "photo": "https://image.tmdb.org/t/p/w185/htylnHN8qLf8xbav0PCx9htTexj.jpg"
+                },
+                {
+                    "name": "David Hekili Kenui Bell",
+                    "role": "Alekai",
+                    "photo": "https://image.tmdb.org/t/p/w185/hUQHwaNg6ALT60JkPkCFFye8byy.jpg"
+                },
+                {
+                    "name": "Mark R Black",
+                    "role": "Monty",
+                    "photo": "https://image.tmdb.org/t/p/w185/wt8q4INImf1ZNESgH3Nzr0FntrU.jpg"
+                },
+                {
+                    "name": "Lydia Peckham",
+                    "role": "Monica Robichaux",
+                    "photo": "https://image.tmdb.org/t/p/w185/tcBJklZSsP2JuQIYataJHW3pJXE.jpg"
+                }
+            ],
+            "crew": [
+                {
+                    "name": "Ángel Manuel Soto",
+                    "job": "Director"
+                },
+                {
+                    "name": "Jonathan Tropper",
+                    "job": "Writer"
+                }
+            ],
+            "images": {
+                "logo": "https://image.tmdb.org/t/p/w500/3WOYSGtzePQMpCICivJytQJeRBn.png",
+                "thumb": "https://image.tmdb.org/t/p/w1280/zgeGFwF12mWR9GrPEvMCW2CCvj3.jpg",
+                "primary": "https://image.tmdb.org/t/p/w780/gbVwHl4YPSq6BcC92TQpe7qUTh6.jpg",
+                "banner": "https://image.tmdb.org/t/p/w1280/cz4vLJrmaV1zJlRYbxqtvLzeLWB.jpg",
+                "posters": [
+                    "https://image.tmdb.org/t/p/w500/gbVwHl4YPSq6BcC92TQpe7qUTh6.jpg",
+                    "https://image.tmdb.org/t/p/w500/ny2FmfUZHyUaIHgBpcSxPVfoo6J.jpg",
+                    "https://image.tmdb.org/t/p/w500/vX8HmfV7SGFeF2mW2JxDePV4T4e.jpg",
+                    "https://image.tmdb.org/t/p/w500/tMVnSuywJPeP1TSdFinfl5KAI23.jpg",
+                    "https://image.tmdb.org/t/p/w500/uBMD3iTKdOlAOSMHyuqq5eEZQSJ.jpg",
+                    "https://image.tmdb.org/t/p/w500/cdzKDGPzPw1NrWQ7Enc2ufYXiVX.jpg"
+                ],
+                "backdrops": [
+                    "https://image.tmdb.org/t/p/w1280/cz4vLJrmaV1zJlRYbxqtvLzeLWB.jpg",
+                    "https://image.tmdb.org/t/p/w1280/37znDCku0ra6jCSOTQ1IEWnHCU.jpg",
+                    "https://image.tmdb.org/t/p/w1280/e4OnHU8HNAhdS6C4Ypk6NA26kPQ.jpg",
+                    "https://image.tmdb.org/t/p/w1280/ml3NM0hs4DDQxzetJUXxS5jtggA.jpg",
+                    "https://image.tmdb.org/t/p/w1280/6A6otcFp19DObIqFi5a5ZItslec.jpg",
+                    "https://image.tmdb.org/t/p/w1280/zm5KTTutG2oN06BehOa8uD1SVhy.jpg",
+                    "https://image.tmdb.org/t/p/w1280/1LuNx6adR3mNYgtSI99UaRAAK50.jpg",
+                    "https://image.tmdb.org/t/p/w1280/58hvHCSjmk9KSHggOWmcti7tWql.jpg",
+                    "https://image.tmdb.org/t/p/w1280/lggYbasqm5PX2kdaakVR1yuXYH.jpg",
+                    "https://image.tmdb.org/t/p/w1280/anZAqqI0rR8mBNk7RN53RojmkV.jpg"
+                ]
+            },
+            "imdb_id": "tt33046197",
+            "overview": "Estranged half-brothers Jonny and James reunite after their father's mysterious death. As they search for the truth, buried secrets reveal a conspiracy threatening to tear their family apart.",
+            "condition": "",
+            "type": "movie",
+            "tmdb_id": 1168190
+        },
+        {
+            "name": "War Machine",
+            "year": "2026",
+            "country": "AU",
+            "runtime": "1h 50m",
+            "rating": "R",
+            "score": 7.5,
+            "genres": [
+                "Action",
+                "Science Fiction",
+                "Thriller"
+            ],
+            "ep": "",
+            "trailer": "AFuE1LRxm80",
+            "poster_url": "https://image.tmdb.org/t/p/w500/rFhKkXhk7ClU03jQ5rHIApJDwev.jpg",
+            "cast": [
+                {
+                    "name": "Alan Ritchson",
+                    "role": "81",
+                    "photo": "https://image.tmdb.org/t/p/w185/92YNEEpCyugkTzPprJwZpvVtvuK.jpg"
+                },
+                {
+                    "name": "Stephan James",
+                    "role": "7",
+                    "photo": "https://image.tmdb.org/t/p/w185/itWiVFI7uE8s4QQjcQBbVO0hY7K.jpg"
+                },
+                {
+                    "name": "Blake Richardson",
+                    "role": "15",
+                    "photo": "https://image.tmdb.org/t/p/w185/58QVBtwjZODn9FGighvL94pgmsH.jpg"
+                },
+                {
+                    "name": "Dennis Quaid",
+                    "role": "Sheridan",
+                    "photo": "https://image.tmdb.org/t/p/w185/lMaDAJHzsKH7U3dln2B3kY3rOhE.jpg"
+                },
+                {
+                    "name": "Esai Morales",
+                    "role": "Torres",
+                    "photo": "https://image.tmdb.org/t/p/w185/cNYciYzUzxraGlw0BPql1QePi5H.jpg"
+                },
+                {
+                    "name": "Jai Courtney",
+                    "role": "Squad Leader",
+                    "photo": "https://image.tmdb.org/t/p/w185/6vEaNwbOKov6yzQx15CdtrqfK3L.jpg"
+                },
+                {
+                    "name": "Alex King",
+                    "role": "44",
+                    "photo": "https://image.tmdb.org/t/p/w185/D8J38ItNO357JpJOsnjwdSnh8A.jpg"
+                },
+                {
+                    "name": "Keiynan Lonsdale",
+                    "role": "60",
+                    "photo": "https://image.tmdb.org/t/p/w185/lSIKty1Y8JLIE4aqL6VmZYx0JEB.jpg"
+                },
+                {
+                    "name": "Jack Patten",
+                    "role": "109",
+                    "photo": "https://image.tmdb.org/t/p/w185/sIE11wI7czGjYCUOlEKqXguIdsl.jpg"
+                },
+                {
+                    "name": "James Beaufort",
+                    "role": "23",
+                    "photo": "https://image.tmdb.org/t/p/w185/7CC5blDvn1tRoVoVW0ZPASepf23.jpg"
+                },
+                {
+                    "name": "Jacob Hohua",
+                    "role": "72",
+                    "photo": "https://image.tmdb.org/t/p/w185/uTX6lnSzvOEegz8N2yGnGOMGApK.jpg"
+                },
+                {
+                    "name": "Daniel Webber",
+                    "role": "57",
+                    "photo": "https://image.tmdb.org/t/p/w185/ldOZipwbPQP7AXoQTQHXQymwu9q.jpg"
+                },
+                {
+                    "name": "Richard Cotta",
+                    "role": "13",
+                    "photo": ""
+                },
+                {
+                    "name": "Matt Testro",
+                    "role": "38",
+                    "photo": "https://image.tmdb.org/t/p/w185/tg1JYlDK94uYjBngyH2LQm04YU3.jpg"
+                },
+                {
+                    "name": "Victory Ndukwe",
+                    "role": "135",
+                    "photo": "https://image.tmdb.org/t/p/w185/fAIXv88uXtJp1dH5qoMpsZxn8w1.jpg"
+                }
+            ],
+            "crew": [
+                {
+                    "name": "Patrick Hughes",
+                    "job": "Director"
+                },
+                {
+                    "name": "Patrick Hughes",
+                    "job": "Screenplay"
+                },
+                {
+                    "name": "James Beaufort",
+                    "job": "Screenplay"
+                }
+            ],
+            "images": {
+                "logo": "https://image.tmdb.org/t/p/w500/blz9cHsWGjt4abdqKDdZLQEczN8.png",
+                "thumb": "https://image.tmdb.org/t/p/w1280/nSK1cQXskN6UPNXZfGFhlnbaadt.jpg",
+                "primary": "https://image.tmdb.org/t/p/w780/rFhKkXhk7ClU03jQ5rHIApJDwev.jpg",
+                "banner": "https://image.tmdb.org/t/p/w1280/6yeVcxFR0j08vlv2OlL6zbewm4D.jpg",
+                "posters": [
+                    "https://image.tmdb.org/t/p/w500/rFhKkXhk7ClU03jQ5rHIApJDwev.jpg",
+                    "https://image.tmdb.org/t/p/w500/yWBs5mZcfLf777Cn3BNc3nQYgVK.jpg",
+                    "https://image.tmdb.org/t/p/w500/i4qJ36DOsfimofj1AQAjxqpv51n.jpg",
+                    "https://image.tmdb.org/t/p/w500/ril8yx5SOmj0KjNlftsdfIp00fr.jpg",
+                    "https://image.tmdb.org/t/p/w500/sNcd70Q6sEBnF3YEd3kC9jIUO5E.jpg",
+                    "https://image.tmdb.org/t/p/w500/5txx39hgkMY6iskk3oOX7nU34bE.jpg"
+                ],
+                "backdrops": [
+                    "https://image.tmdb.org/t/p/w1280/6yeVcxFR0j08vlv2OlL6zbewm4D.jpg",
+                    "https://image.tmdb.org/t/p/w1280/jO3UipBfhiMDHd79ijCFRgLlihg.jpg",
+                    "https://image.tmdb.org/t/p/w1280/2fRdKahUK3lqADE6ipT1GlQyvoY.jpg",
+                    "https://image.tmdb.org/t/p/w1280/UaPBEvOJs9b2D2XYVTrHg0ti3F.jpg",
+                    "https://image.tmdb.org/t/p/w1280/fW9NPzAgsnGxcsvUdAiPJSDgykQ.jpg",
+                    "https://image.tmdb.org/t/p/w1280/nJomYcvDBXXfJpJGRXwlbx7hdr1.jpg",
+                    "https://image.tmdb.org/t/p/w1280/nlwyfByFksDvqxKt0oxyao1Osen.jpg",
+                    "https://image.tmdb.org/t/p/w1280/5UvuG0Oc7sCWCeVBFCYV55Sn5xq.jpg",
+                    "https://image.tmdb.org/t/p/w1280/nSK1cQXskN6UPNXZfGFhlnbaadt.jpg",
+                    "https://image.tmdb.org/t/p/w1280/rW93HHfwjlSt2LIBOthACgz2RKk.jpg"
+                ]
+            },
+            "collection": {
+                "id": 1707178,
+                "name": "War Machine Collection"
+            },
+            "imdb_id": "tt15940132",
+            "overview": "On one last grueling mission during Army Ranger training, a combat engineer must lead his unit in a fight against a giant otherworldly killing machine.",
+            "condition": "",
+            "type": "movie",
+            "tmdb_id": 1265609
+        },
+        {
             "name": "Spider-Man: Brand New Day",
             "year": "2026",
             "country": "US",
