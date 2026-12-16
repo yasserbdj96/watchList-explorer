@@ -14,7 +14,6 @@ DATA = os.path.join(ROOT, "data.json")
 IMG = "https://image.tmdb.org/t/p/w500"
 UA = {"User-Agent": "Mozilla/5.0"}
 
-
 def api_key():
     k = os.environ.get("TMDB_API_KEY")
     cfg = os.path.join(ROOT, "config.json")
